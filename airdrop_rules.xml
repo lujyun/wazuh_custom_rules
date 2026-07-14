@@ -1,0 +1,27 @@
+<group name="macos,airdrop,">
+
+  <rule id="100011" level="5">
+    <decoded_as>macos-airdrop-conversion</decoded_as>
+    <description>AirDrop: user '$(srcuser)' preparing file '$(file)' for endpoint '$(dstuser)'.</description>
+    <group>airdrop_activity,pci_dss_10.2.4,gdpr_II_5.1.f,</group>
+  </rule>
+
+  <rule id="100012" level="3">
+    <decoded_as>macos-airdrop-upload</decoded_as>
+    <description>AirDrop: user '$(srcuser)' sending upload request for file '$(file)'.</description>
+    <group>airdrop_activity,pci_dss_10.2.4,gdpr_II_5.1.f,</group>
+  </rule>
+
+  <rule id="100013" level="3">
+    <decoded_as>macos-airdrop-zipper</decoded_as>
+    <description>AirDrop: user '$(srcuser)' bundling file '$(file)' for transfer.</description>
+    <group>airdrop_activity,pci_dss_10.2.4,gdpr_II_5.1.f,</group>
+  </rule>
+
+  <rule id="100014" level="3">
+    <decoded_as>macos-airdrop-release</decoded_as>
+    <description>AirDrop: user '$(srcuser)' released file '$(file)' after transfer.</description>
+    <group>airdrop_activity,pci_dss_10.2.4,gdpr_II_5.1.f,</group>
+  </rule>
+
+</group>
