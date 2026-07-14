@@ -1,0 +1,36 @@
+<decoder name="macos-airdrop">
+  <program_name>sharingd</program_name>
+  <prematch type="pcre2">\[com\.apple\.sharing:AirDropNW\]</prematch>
+</decoder>
+
+<decoder name="macos-airdrop-conversion">
+  <parent>macos-airdrop</parent>
+  <use_own_name>true</use_own_name>
+  <prematch type="pcre2">Conversion of media items for endpoint</prematch>
+  <regex type="pcre2">(Conversion of media items) for endpoint Bonjour .\S+ Nm (.+) Md nil ID nil CID nil. returned map of conversion needed: \[file:///Users/([^/]+)/(.+): \w+\]</regex>
+  <order>stage, dstuser, srcuser, file</order>
+</decoder>
+
+<decoder name="macos-airdrop-upload">
+  <parent>macos-airdrop</parent>
+  <use_own_name>true</use_own_name>
+  <prematch type="pcre2">Sending UPLOAD request</prematch>
+  <regex type="pcre2">(Sending UPLOAD request) \[file:///Users/([^/]+)/(.+)\]</regex>
+  <order>stage, srcuser, file</order>
+</decoder>
+
+<decoder name="macos-airdrop-zipper">
+  <parent>macos-airdrop</parent>
+  <use_own_name>true</use_own_name>
+  <prematch type="pcre2">Passing real URLS to zipper</prematch>
+  <regex type="pcre2">(Passing real URLS to zipper) \[file:///Users/([^/]+)/(.+)\]</regex>
+  <order>stage, srcuser, file</order>
+</decoder>
+
+<decoder name="macos-airdrop-release">
+  <parent>macos-airdrop</parent>
+  <use_own_name>true</use_own_name>
+  <prematch type="pcre2">Releasing extension for file</prematch>
+  <regex type="pcre2">(Releasing extension) for file:///Users/([^/]+)/(.+)</regex>
+  <order>stage, srcuser, file</order>
+</decoder>
